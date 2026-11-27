@@ -1,0 +1,27 @@
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  model: models/model.joblib
+  predictions: predictions/holdout_predictions.csv
+  findings: findings.yaml
+  findings_copy: reports/findings.yaml
+  metrics_report: reports/monitoring.json
+  mlflow_db: mlflow.db
+
+model:
+  target: pick_seconds
+  random_state: 42
+  estimator: ExtraTreesRegressor
+  n_estimators: 500
+  min_samples_leaf: 1
+
+monitoring:
+  psi_bins: 10
+  later_train_fraction: 0.7
+  promotion_threshold: 0.08
+
+tracking:
+  experiment_name: mp184-picking-time
+  registered_model_name: mp184-pick-time
+

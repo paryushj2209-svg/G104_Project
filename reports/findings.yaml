@@ -1,0 +1,53 @@
+group_id: G140
+problem_id: MP184
+data_issues:
+  leaking_column:
+    present: true
+    column: pick_time_from_scanner
+  unit_mixup:
+    present: true
+    column: shelf_height_m
+    group_value: Morning
+    factor: 100
+  sentinel_value:
+    present: true
+    column: order_weight_kg
+    value: 999
+    count: 40
+  duplicate_rows:
+    present: true
+    count: 54
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null
+    end_date: null
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: true
+    column: zone_type
+    true_levels: 3
+tracking:
+  experiment_name: mp184-picking-time
+  best_run_id: 571fb742a41246608a4b20277394140b
+  registered_model_name: mp184-pick-time
+  champion_version: 2
+monitoring:
+  psi:
+    items_in_order: 6.21713889
+    aisle_distance_m: 0.05670541
+    picker_exp_months: 0.05783752
+    shelf_height_m: 0.03578778
+    shift_hour: 0.05084338
+    order_weight_kg: 0.03648823
+  most_drifted_feature: items_in_order
+  mae_by_group:
+    Night: 61.73277686
+    Evening: 71.21875294
+    Morning: 191.92012766
+  worst_served_group: Morning
+  mae_v1_on_check: 110.91788889
+  mae_v2_on_check: 42.73706667
+  decision: promote

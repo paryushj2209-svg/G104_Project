@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+mlruns/
+data/*.csv
+data/raw/train.csv
+data/raw/later.csv
+3.12/
