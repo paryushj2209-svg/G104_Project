@@ -38,3 +38,17 @@ The API provides `GET /health` and `POST /predict` on port 8000 (with Pydantic v
 - **Tracking & Registry (`mlflow.db`):** Compares `RandomForestRegressor`, `ExtraTreesRegressor`, and `GradientBoostingRegressor` via 5-fold CV with `data_sha256` logged on every run; registers `v1` and retrained `v2` (`mp184-pick-time`), promoting `v2` as `@champion` after check MAE improves from `102.47` to `36.84`.
 - **Monitoring (`reports/findings.yaml`):** Most drifted feature is `items_in_order` (PSI `6.217`); worst-served shift on `v1` is `Morning` (MAE `187.28`).
 
+## Run Tests
+
+```bash
+python -m pytest -q
+```
+
+## Project Layout
+
+- `src/mp184/` — Data auditing/cleaning, modeling, PSI/MAE monitoring, MLflow tracking, and end-to-end pipeline
+- `app/main.py` — FastAPI service (`GET /health`, `POST /predict`)
+- `tests/` — Pytest API and unit tests (`test_api.py`, `test_pipeline_units.py`, `test_monitoring_and_schema.py`)
+- `k8s/` — Kubernetes Deployment (`mp184-api`) and Service (`mp184-svc`)
+- `reports/` & `predictions/` — Audited `findings.yaml`, `monitoring.json`, and `holdout_predictions.csv`
+
