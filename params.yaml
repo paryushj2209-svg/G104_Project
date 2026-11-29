@@ -12,9 +12,21 @@ paths:
 model:
   target: pick_seconds
   random_state: 42
-  estimator: ExtraTreesRegressor
-  n_estimators: 500
-  min_samples_leaf: 1
+  cv_folds: 5
+  candidates:
+    - name: random_forest_200
+      estimator: RandomForestRegressor
+      n_estimators: 200
+      min_samples_leaf: 2
+    - name: extra_trees_500
+      estimator: ExtraTreesRegressor
+      n_estimators: 500
+      min_samples_leaf: 1
+    - name: gradient_boosting_250
+      estimator: GradientBoostingRegressor
+      n_estimators: 250
+      learning_rate: 0.05
+      max_depth: 4
 
 monitoring:
   psi_bins: 10
@@ -24,4 +36,3 @@ monitoring:
 tracking:
   experiment_name: mp184-picking-time
   registered_model_name: mp184-pick-time
-

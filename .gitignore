@@ -1,7 +1,10 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv/
+*.egg-info/
 mlruns/
+mlartifacts/
 data/*.csv
 data/raw/train.csv
 data/raw/later.csv

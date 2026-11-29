@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import sys
 
@@ -35,6 +36,16 @@ def test_predict_returns_a_number():
     assert isinstance(response.json()["prediction"], (int, float))
 
 
+def test_predict_emits_json_log_line(capsys):
+    response = client.post("/predict", json=VALID_REQUEST)
+    assert response.status_code == 200
+    captured = capsys.readouterr().out.strip().splitlines()
+    assert captured
+    record = json.loads(captured[-1])
+    assert record["event"] == "prediction_created"
+    assert isinstance(record["prediction"], float)
+
+
 def test_schema_rejects_out_of_range_values():
     too_many_items = {**VALID_REQUEST, "items_in_order": 71}
     negative_experience = {**VALID_REQUEST, "picker_exp_months": -1}
@@ -45,4 +56,3 @@ def test_schema_rejects_out_of_range_values():
 def test_schema_rejects_unlisted_fields():
     response = client.post("/predict", json={**VALID_REQUEST, "date": "2026-09-01"})
     assert response.status_code == 422
-

@@ -31,7 +31,7 @@ data_issues:
     true_levels: 3
 tracking:
   experiment_name: mp184-picking-time
-  best_run_id: 571fb742a41246608a4b20277394140b
+  best_run_id: 46d9aec0d5db44378ad2a9f2b93396e0
   registered_model_name: mp184-pick-time
   champion_version: 2
 monitoring:
@@ -44,10 +44,10 @@ monitoring:
     order_weight_kg: 0.03648823
   most_drifted_feature: items_in_order
   mae_by_group:
-    Night: 61.73277686
-    Evening: 71.21875294
-    Morning: 191.92012766
+    Night: 52.23888018
+    Evening: 65.16341075
+    Morning: 187.27546508
   worst_served_group: Morning
-  mae_v1_on_check: 110.91788889
-  mae_v2_on_check: 42.73706667
+  mae_v1_on_check: 102.47459532
+  mae_v2_on_check: 36.8385814
   decision: promote
