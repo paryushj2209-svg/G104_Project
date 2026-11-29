@@ -36,6 +36,7 @@ ZONE_ALIASES = {
 
 
 def canonical_zone(value: object) -> object:
+    """Normalize storage zone labels to canonical lowercase names."""
     if pd.isna(value):
         return value
     cleaned = str(value).strip().lower()

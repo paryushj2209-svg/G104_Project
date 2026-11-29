@@ -32,6 +32,7 @@ def population_stability_index(
 
 
 def psi_by_feature(reference: pd.DataFrame, comparison: pd.DataFrame) -> dict[str, float]:
+    """Compute 10-bin PSI for each numeric prediction-time feature."""
     return {
         column: population_stability_index(reference[column], comparison[column], bins=10)
         for column in NUMERIC_FEATURES
@@ -39,10 +40,12 @@ def psi_by_feature(reference: pd.DataFrame, comparison: pd.DataFrame) -> dict[st
 
 
 def mae(actual, predicted) -> float:
+    """Compute Mean Absolute Error in seconds."""
     return float(mean_absolute_error(actual, predicted))
 
 
 def mae_by_group(frame: pd.DataFrame, predictions, group: str = "shift") -> dict[str, float]:
+    """Compute MAE separately for each category of the specified grouping column."""
     scored = frame[[group, TARGET]].copy()
     scored["prediction"] = predictions
     return {
@@ -52,6 +55,7 @@ def mae_by_group(frame: pd.DataFrame, predictions, group: str = "shift") -> dict
 
 
 def chronological_check_split(frame: pd.DataFrame, train_fraction: float = 0.7):
+    """Sort rows by date and split into early training slice and late check slice."""
     ordered = frame.sort_values("date", kind="mergesort").reset_index(drop=True)
     split_index = int(len(ordered) * train_fraction)
     return ordered.iloc[:split_index].copy(), ordered.iloc[split_index:].copy()
