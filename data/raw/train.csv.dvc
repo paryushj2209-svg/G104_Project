@@ -1,4 +1,4 @@
 outs:
 - md5: 1d50a37682af530a93deda19ae52b252
   size: 67126
-  path: data/raw/train.csv
+  path: train.csv

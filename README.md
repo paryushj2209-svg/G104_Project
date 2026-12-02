@@ -3,10 +3,7 @@
 ### Group ID: `G140`
 ### Problem ID: `MP184`
 ### Members
-- S24CSEU1780 	Shafikhan
-- S24CSEU1661 	NishthaPuri
-- S24CSEU1637 	SwastiJain
-- S24CSEU1640 	ParyushJain
+
 ## Reproduce the pipeline
 
 Python 3.12 is used by the container and CI workflow. Install the pinned

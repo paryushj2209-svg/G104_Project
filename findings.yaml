@@ -31,7 +31,7 @@ data_issues:
     true_levels: 3
 tracking:
   experiment_name: mp184-picking-time
-  best_run_id: 571fb742a41246608a4b20277394140b
+  best_run_id: 4bde4ce3c24845b9bbbd1685a48294e4
   registered_model_name: mp184-pick-time
   champion_version: 2
 monitoring:
